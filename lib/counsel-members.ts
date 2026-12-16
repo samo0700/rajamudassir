@@ -22,13 +22,20 @@ export function counselPortraitUrl(path: string) {
   return `${url}/storage/v1/object/public/${portraitBucket}/${path}`;
 }
 
+const featuredCounsel = ["raja-mahmood-subhani", "noman-attique-gujjar"];
+
+function counselPriority(id: string) {
+  const position = featuredCounsel.indexOf(id);
+  return position === -1 ? featuredCounsel.length : position;
+}
+
 export async function getCounselMembers(): Promise<CounselMember[]> {
   if (url && key) {
     const db = createClient(url, key, { auth: { persistSession: false } });
     const { data, error } = await db.from("counsel_members").select(counselFields).order("sort_order").order("id");
-    if (!error) return data;
+    if (!error) return data.sort((left, right) => counselPriority(left.id) - counselPriority(right.id));
   }
-  const order = ["athar-touqeer", "noman-attique-gujjar", "raja-mudassir", "usman-touqeer", "raja-mahmood-subhani"];
+  const order = [...featuredCounsel, "athar-touqeer", "raja-mudassir", "usman-touqeer"];
   return order.flatMap((id, index) => {
     const member = counselTeam.find((item) => item.id === id);
     if (!member) return [];
