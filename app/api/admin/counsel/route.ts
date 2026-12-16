@@ -6,6 +6,7 @@ const fields = z.object({
   name: z.string().trim().min(1).max(120),
   designation: z.string().trim().min(1).max(120),
   practice_area: z.string().trim().min(1).max(120),
+  qualifications: z.string().trim().max(2000).optional(),
   sort_order: z.coerce.number().int().min(0).max(9999)
 });
 const identifier = z.string().regex(/^[a-z0-9-]{1,80}$/);
