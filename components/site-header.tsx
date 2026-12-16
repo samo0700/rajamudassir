@@ -8,7 +8,7 @@ import { ArrowUpRight, ChevronDown, Menu, Scale, X } from "lucide-react";
 import { firm } from "@/lib/firm";
 
 const links = [
-  ["Home", "/"], ["About", "/about"], ["Services", "/services"], ["Contact", "/contact"]
+  ["Home", "/"], ["About", "/about"], ["Services", "/services"]
 ];
 
 export function SiteHeader({ logoUrl = firm.logoUrl, expertise = [] }: { logoUrl?: string | null; expertise?: { title: string; slug: string }[] }) {
@@ -45,6 +45,7 @@ export function SiteHeader({ logoUrl = firm.logoUrl, expertise = [] }: { logoUrl
             {expertise.map(({ title, slug }) => <Link key={slug} href={"/services/" + encodeURIComponent(slug)} onClick={() => { setExpertiseOpen(false); setOpen(false); }}>{title}</Link>)}
           </div>
         </div>}
+        <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={() => { setExpertiseOpen(false); setOpen(false); }}>Contact</Link>
         <Link className="nav-cta" href="/consultation" onClick={() => setOpen(false)}>Request a consultation <ArrowUpRight size={16} /></Link>
       </nav>
     </div>
