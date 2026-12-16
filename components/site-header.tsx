@@ -8,7 +8,7 @@ import { ArrowUpRight, Menu, Scale, X } from "lucide-react";
 import { firm } from "@/lib/firm";
 
 const links = [
-  ["Home", "/"], ["About", "/about"], ["Services", "/services"], ["Contact", "/contact"]
+  ["Home", "/"], ["About", "/about"], ["Expertise", "/services"], ["Contact", "/contact"]
 ];
 
 export function SiteHeader({ logoUrl = firm.logoUrl }: { logoUrl?: string | null }) {
