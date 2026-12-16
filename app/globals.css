@@ -818,3 +818,39 @@ body:has(.admin-mode) > .help-widget { display: none; }
 }
 
 .counsel-grid .counsel-card { border-radius: 20px; }
+
+.skb-home-hero .hero-inner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: clamp(460px, 44vw, 660px);
+  padding: 0;
+}
+.skb-home-hero .hero-court-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.skb-home-hero .hero-court-photo::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, #101e30 0%, #101e30ee 27%, #101e3088 58%, #101e3022 100%);
+}
+.skb-home-hero .hero-court-photo figcaption { z-index: 1; justify-self: end; background: transparent; }
+.skb-home-hero .hero-content { width: min(100%, 690px); padding-block: 72px; }
+@media (max-width: 700px) {
+  .skb-home-hero .hero-inner { min-height: 0; }
+  .skb-home-hero .hero-content { padding: 42px 20px clamp(175px, 48vw, 275px); }
+  .skb-home-hero .hero-court-photo .court-hero-art { top: auto; height: 64%; }
+  .skb-home-hero .hero-court-photo::after {
+    background: linear-gradient(180deg, #101e30 25%, #101e30f2 42%, #101e3055 72%, #101e3022 90%, #101e30b0);
+  }
+  .skb-home-hero .hero-court-photo figcaption { justify-self: center; }
+}
