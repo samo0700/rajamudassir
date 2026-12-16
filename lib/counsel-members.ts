@@ -1,4 +1,4 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { counselTeam } from "@/lib/firm";
@@ -49,7 +49,7 @@ export async function getCounselAdminClient() {
   const db = createServerClient(url, key, {
     cookies: {
       getAll: () => cookieStore.getAll(),
-      setAll: (items) => {
+      setAll: (items: { name: string; value: string; options: CookieOptions }[]) => {
         try {
           for (const { name, value, options } of items) cookieStore.set(name, value, options);
         } catch {
