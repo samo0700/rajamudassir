@@ -25,7 +25,7 @@ export const defaultSettings: SiteSettings = {
   longitude: null,
   logo_url: null,
   social_links: {},
-  footer_text: "The counsel of SKB, supporting individuals, families, and businesses from our office adjacent to Lahore High Court."
+  footer_text: "Our counsel supports individuals, families, and businesses from our office adjacent to Lahore High Court."
 };
 
 const starterServices: Array<[string, string]> = [
