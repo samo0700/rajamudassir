@@ -13,7 +13,7 @@ export default async function HomePage() {
     <section className="hero skb-home-hero">
       <div className="wrap hero-inner">
         <div className="hero-content">
-          <span className="eyebrow">{firm.websiteName} · Lahore</span>
+          <span className="eyebrow">{firm.websiteName}</span>
           <h1>Clear counsel.<em>Steady advocacy.</em></h1>
           <p className="hero-copy">Our counsel brings together civil, criminal, family, corporate, and tax / FBR practice. Speak with our office about the support your matter needs.</p>
           <div className="hero-actions"><Link className="button button-primary" href="/consultation">Request a consultation <ArrowRight size={17} /></Link></div>
@@ -44,7 +44,7 @@ export default async function HomePage() {
         </figure>
       </div>
     </section>
-    <section className="section"><div className="wrap"><div className="section-heading section-heading-inline"><div><span className="eyebrow">Our counsel</span><h2>A team for the matters that matter to you.</h2></div><Link className="text-link" href="/about#our-team">Meet our team <ArrowUpRight size={15} /></Link></div><CounselTeam officePhone={settings.phone} /></div></section>
+    <section className="section"><div className="wrap"><div className="section-heading section-heading-inline"><div><span className="eyebrow">Our counsel</span><h2>Meet our counsel.</h2></div><Link className="text-link" href="/about#our-team">Meet our team <ArrowUpRight size={15} /></Link></div><CounselTeam officePhone={settings.phone} /></div></section>
     <section className="section approach-section">
       <div className="wrap approach-grid">
         <div className="approach-intro"><span className="eyebrow">Working together</span><h2>A clear process, from the first conversation.</h2><p>Understanding the situation comes first. The next steps are discussed with care, with a focus on what is relevant to your matter.</p><Link href="/consultation" className="text-link">Request a consultation <ArrowUpRight size={15} /></Link></div>
