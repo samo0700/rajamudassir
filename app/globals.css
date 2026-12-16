@@ -447,3 +447,319 @@ body:has(.admin-mode) > .help-widget { display: none; }
   .brand strong { font-size: 14px; }
   .brand small { font-size: 8px; letter-spacing: .08em; }
 }
+
+/* SKB public-site design */
+.site-header { background: #f7f1e9; border-bottom-color: #dfd2bf; }
+.site-header .brand strong { color: #132335; }
+.site-header .main-nav { background: #f7f1e9; }
+.main-nav > a:not(.nav-cta) {
+  position: relative;
+  color: #24354a;
+  font-weight: 600;
+}
+.main-nav > a:not(.nav-cta)::after {
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  height: 2px;
+  background: #a4773a;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease;
+}
+.main-nav > a:not(.nav-cta):is(:hover, :focus-visible, [aria-current])::after { transform: scaleX(1); }
+.site-header .nav-cta { background: #142538; color: #fff9ef; }
+.site-header .nav-cta:is(:hover, :focus-visible) { background: #314961; }
+
+.skb-home-hero { min-height: 0; background: #101e30; }
+.skb-home-hero .hero-inner {
+  width: 100%;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+}
+.skb-home-hero .hero-content {
+  align-self: center;
+  padding: clamp(46px, 6vw, 94px) clamp(26px, 4vw, 68px);
+  padding-left: max(clamp(26px, 4vw, 68px), calc((100vw - 1300px) / 2));
+}
+.skb-home-hero h1 { color: #fcf4e8; font-size: clamp(42px, 5.1vw, 78px); }
+.skb-home-hero h1 em { color: inherit; }
+.skb-home-hero .hero-subtitle, .skb-home-hero .hero-copy { color: #dedbd4; }
+.skb-home-hero .hero-court-photo {
+  display: grid;
+  min-width: 0;
+  min-height: 400px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #1a2a3c;
+}
+.skb-home-hero .hero-court-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.skb-home-hero figcaption {
+  position: relative;
+  align-self: end;
+  padding: 40px 24px 15px;
+  background: linear-gradient(transparent, #101e30e6);
+  color: #fff4df;
+}
+.skb-home-hero .button-primary { background: #d0aa6c; color: #101e30; }
+.skb-home-hero .button-primary:hover { background: #ead0a1; }
+
+.skb-home-services { background: #f6f0e9; color: #142538; text-align: center; }
+.skb-home-services h2 {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 4vw, 55px);
+  margin: 0 0 25px;
+  font: 400 clamp(36px, 4.2vw, 58px)/1.1 var(--serif);
+}
+.skb-home-services h2::before, .skb-home-services h2::after {
+  flex: 1;
+  height: 1px;
+  background: #b99968;
+  content: "";
+}
+.skb-home-services .service-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.skb-home-services .text-link { margin-top: 24px; }
+
+.service-grid, .services-page-grid { gap: 14px; border: 0; }
+.service-card, .counsel-card {
+  border: 1px solid #c9b798;
+  background: #fbf7f0;
+  transition: transform .24s ease, background .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+.service-card:is(:hover, :focus-within), .counsel-card:is(:hover, :focus-within) {
+  transform: translateY(-5px);
+  border-color: #996c32;
+  background: #fffaf2;
+  box-shadow: 0 12px 28px #14253817;
+}
+.service-card-compact {
+  position: relative;
+  display: grid;
+  min-height: 150px;
+  justify-items: center;
+  align-content: center;
+  gap: 13px;
+  padding: 25px 12px;
+}
+.service-card-compact .service-card-title { margin: 0; color: #142538; font-size: clamp(17px, 2vw, 24px); }
+.compact-service-icon, .compact-service-arrow { color: #8b612b; }
+.compact-service-arrow { position: absolute; top: 12px; right: 12px; transition: transform .24s ease; }
+.service-card-compact:is(:hover, :focus-visible) .compact-service-arrow { transform: translate(2px, -2px); }
+.site-header a:focus-visible, .service-card a:focus-visible, .service-card-compact:focus-visible {
+  outline: 2px solid #896025;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skb-home-hero .hero-content { animation: skb-enter .5s ease-out backwards; }
+  .service-card-compact { animation: skb-enter .45s ease-out backwards; }
+  .service-card-compact:nth-child(2n) { animation-delay: .065s; }
+  @keyframes skb-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (max-width: 1000px) {
+  .skb-home-services .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .skb-home-hero .hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .skb-home-hero .hero-court-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .skb-home-hero .hero-court-photo img { object-fit: contain; }
+  .skb-home-services .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-card-compact { min-height: 118px; }
+  .main-nav > a:not(.nav-cta)::after { bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card, .counsel-card, .compact-service-arrow, .main-nav > a:not(.nav-cta)::after { transition: none; }
+  .service-card:is(:hover, :focus-within), .counsel-card:is(:hover, :focus-within),
+  .service-card-compact:is(:hover, :focus-visible) .compact-service-arrow { transform: none; }
+}
+
+/* Shared palette for the public pages and their navigation. */
+.site-header, #main-content, .site-footer {
+  --ink: #101e30;
+  --ink-2: #142538;
+  --paper: #f6f0e9;
+  --paper-2: #efe5d8;
+  --white: #fffaf2;
+  --muted: #536173;
+  --line: #d9c9b0;
+  --gold: #d0aa6c;
+  --gold-light: #ead0a1;
+}
+#main-content { background: var(--paper); color: var(--ink); }
+#main-content .page-hero, #main-content .detail-hero {
+  background: linear-gradient(115deg, var(--ink), #1a3049);
+  border-bottom: 1px solid #ad884c;
+  color: var(--white);
+}
+#main-content .page-heading p { color: #dedbd4; }
+#main-content .approach-section, #main-content .detail-aside,
+#main-content .related-link { background: var(--paper-2); }
+#main-content .button-primary { color: var(--ink); }
+#main-content .related-link:is(:hover, :focus-visible) { background: var(--white); border-color: #a4773a; }
+#main-content .form-card, #main-content .form-success {
+  background: var(--white);
+  border-color: var(--line);
+}
+#main-content .form-grid :is(input, select, textarea):focus {
+  border-color: #a4773a;
+  box-shadow: 0 0 0 2px #d0aa6c55;
+}
+.skb-home-hero .hero-court-photo { position: relative; overflow: hidden; }
+.skb-home-hero .hero-court-photo img { object-position: center top; object-fit: cover; }
+.skb-home-hero .hero-court-photo .court-hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skb-home-hero .hero-court-photo .court-flag-motion { display: none; }
+}
+.skb-home-hero .hero-court-photo figcaption { align-self: end; }
+@media (max-width: 700px) {
+  .skb-home-hero .hero-court-photo { aspect-ratio: 3 / 2; }
+}
+.hero-court-photo figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 14px; font-size: 11px; }
+
+/* About introduction and team photograph share one navy panel. */
+#main-content .section:has(> .firm-about-grid) { padding-top: 0; }
+#main-content .firm-about-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 0;
+  background: var(--ink);
+  color: var(--white);
+}
+#main-content .firm-team-photo {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--ink);
+}
+#main-content .firm-team-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+#main-content .firm-team-photo figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: clamp(30px, 6vw, 90px) max(24px, calc((100% - 1180px) / 2)) 20px;
+  background: linear-gradient(transparent, var(--ink));
+  color: var(--white);
+}
+#main-content .firm-about-grid > .about-copy {
+  grid-row: 1;
+  grid-column: 1;
+  width: 100%;
+  padding: clamp(26px, 5vw, 82px);
+}
+.firm-about-grid > .firm-team-photo { grid-row: 1; grid-column: 2; }
+.firm-about-grid .about-copy :is(p, .about-fact span) { color: #e2ddd3; }
+.firm-about-grid .about-copy .eyebrow { color: var(--gold-light); }
+.firm-about-grid .about-copy .button-dark { background: var(--gold); color: var(--ink); }
+.firm-about-grid .about-copy .button-dark:hover { background: var(--gold-light); }
+@media (max-width: 800px) {
+  #main-content .firm-about-grid { grid-template-columns: minmax(0, 1fr); }
+  .firm-about-grid > .firm-team-photo { grid-row: 2; grid-column: 1; }
+}
+.firm-about-grid .about-copy h1 {
+  margin: 15px 0;
+  font: 400 clamp(34px, 5vw, 54px)/1.1 var(--serif);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .brand-logo,
+  .site-header .brand-mark,
+  .site-footer .footer-brand img,
+  .site-footer .footer-brand .brand-mark {
+    animation: skb-logo-rotate 16s linear infinite;
+  }
+  .site-header .brand:is(:hover, :focus-visible) :is(.brand-logo, .brand-mark),
+  .site-footer .footer-brand:is(:hover, :focus-visible) :is(img, .brand-mark) {
+    animation-play-state: paused;
+  }
+  @keyframes skb-logo-rotate {
+    to { transform: rotate(360deg); }
+  }
+}
+.site-footer { background: var(--ink); }
+.services-page-grid .service-card { border-radius: 24px; }
+.counsel-portrait { position: relative; aspect-ratio: 4 / 3; margin-bottom: 18px; overflow: hidden; border-radius: 16px; background: var(--paper-2); }
+.counsel-portrait img { object-fit: cover; object-position: center 35%; }
+.counsel-portrait img[src="/counsel-noman.webp"] { object-position: center 90%; }
+.counsel-portrait img[src="/counsel-mudassir.webp"] { object-position: center 20%; }
+.counsel-admin-nav, .counsel-admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.counsel-admin-nav { padding-block: 16px; }
+.counsel-admin-list { margin-top: 20px; }
+.counsel-admin-list .form-grid { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+.counsel-admin-list summary { cursor: pointer; padding-block: 8px; }
+.counsel-delete { background: #912f2f; color: #fff; }
+.admin-header .admin-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.admin-header .admin-header-actions :is(.admin-website-button, .admin-signout-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid #142538;
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.admin-header .admin-header-actions .admin-website-button { background: #142538; color: #fffaf2; }
+.admin-header .admin-header-actions .admin-website-button:hover { background: #294460; }
+.admin-header .admin-header-actions .admin-signout-button { background: #fffaf2; border-color: #d9b8b4; color: #812f2f; }
+.admin-header .admin-header-actions .admin-signout-button:hover { background: #fcebe9; }
+.admin-header .admin-header-actions :is(a, button):focus-visible { outline: 2px solid #99713b; outline-offset: 3px; }
+.admin-tabs > a { padding: 12px 15px; border-bottom: 2px solid transparent; white-space: nowrap; }
+.admin-tabs > a:is(:hover, :focus-visible) { color: #142538; background: #f6f0e9; }
+.admin-tabs > a.active { border-color: #b89a5a; color: #101e30; font-weight: 700; }
+.counsel-admin { padding-block: clamp(24px, 4vw, 48px); }
+.counsel-admin-heading { margin: 0 0 18px; font: 400 clamp(32px, 4vw, 48px)/1.15 var(--serif); }
+.counsel-admin summary { list-style: none; cursor: pointer; }
+.counsel-admin summary::-webkit-details-marker { display: none; }
+.counsel-admin summary:focus-visible { outline: 2px solid #91652d; outline-offset: 3px; }
+.counsel-admin .button { min-height: 42px; border-radius: 9px; padding-inline: 15px; }
+.counsel-admin-add > summary { width: fit-content; }
+.counsel-admin details[open] > .form-card { margin-top: 12px; border-radius: 12px; }
+.counsel-admin-list .counsel-card { border-radius: 18px; }
+.counsel-admin-actions { align-items: start; }
+.counsel-admin-actions details[open] { flex-basis: 100%; }
+.counsel-admin-actions .counsel-delete:hover { background: #702121; }
+.services-page-grid .service-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f3e6cf;
+  color: #785521;
+}
+.services-page-grid .service-card-link svg { transition: transform .24s ease; }
+.services-page-grid .service-card:is(:hover, :focus-within) .service-card-link svg { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) {
+  .services-page-grid .service-card-link svg { transition: none; }
+  .services-page-grid .service-card:is(:hover, :focus-within) .service-card-link svg { transform: none; }
+}

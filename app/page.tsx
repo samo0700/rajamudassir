@@ -1,43 +1,48 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
-import { ServiceCard } from "@/components/service-card";
 import { CounselTeam } from "@/components/counsel-team";
-import { getPublicSettings, getServices } from "@/lib/data";
+import { getPublicSettings } from "@/lib/data";
 import { firm } from "@/lib/firm";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [services, settings] = await Promise.all([getServices(), getPublicSettings()]);
-  const featured = services.filter((service) => service.featured).slice(0, 4);
+  const settings = await getPublicSettings();
   return <>
-    <section className="hero">
+    <section className="hero skb-home-hero">
       <div className="wrap hero-inner">
         <div className="hero-content">
           <span className="eyebrow">{firm.websiteName} · Lahore</span>
           <h1>Clear counsel.<em>Steady advocacy.</em></h1>
           <p className="hero-subtitle">A legal practice by {firm.firmName}.</p>
           <p className="hero-copy">Our counsel brings together civil, criminal, family, corporate, and tax / FBR practice. Speak with our office about the support your matter needs.</p>
-          <div className="hero-actions"><Link className="button button-primary" href="/consultation">Book consultation <ArrowRight size={17} /></Link><Link className="button button-outline" href="/contact">Contact the office <ArrowUpRight size={16} /></Link></div>
-          <div className="hero-meta"><span><strong>SKB</strong>Our firm</span><span><strong>Five counsel</strong>Our team</span><span><strong>Lahore High Court</strong>Adjacent office</span></div>
+          <div className="hero-actions"><Link className="button button-primary" href="/consultation">Request a consultation <ArrowRight size={17} /></Link><Link className="button button-outline" href="/contact">Contact the office <ArrowUpRight size={16} /></Link></div>
         </div>
-        <figure className="hero-team-photo">
-          <Image src={firm.teamImage} alt="SKB counsel team, left to right: Athar Touqeer, Noman Attique Gujjar, Raja Mahmood Subhani seated in the centre, Usman Touqeer, and Raja Mudassir." width={1024} height={765} sizes="(max-width: 700px) 100vw, 50vw" preload />
-          <figcaption><span>The counsel of SKB</span><span>{firm.websiteName}</span></figcaption>
+        <figure className="hero-court-photo">
+          <svg className="court-hero-art" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Architectural illustration of Lahore High Court with Pakistan’s flag above the entrance">
+            <defs>
+              <clipPath id="court-flag-outline">
+                <path d="M 774,173 C 793,177 805,198 824,208 L 837,212 L 838,242 C 814,239 801,226 774,210 Z" />
+              </clipPath>
+              <filter id="court-flag-wave" x="760" y="155" width="100" height="110" filterUnits="userSpaceOnUse">
+                <feTurbulence type="fractalNoise" baseFrequency=".025 .045" numOctaves="1" result="wind">
+                  <animate attributeName="baseFrequency" values=".025 .045;.042 .06;.025 .045" dur="2.8s" repeatCount="indefinite" />
+                </feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="wind" scale="4" xChannelSelector="R" yChannelSelector="G">
+                  <animate attributeName="scale" values="2;7;2" dur="2.8s" repeatCount="indefinite" />
+                </feDisplacementMap>
+              </filter>
+            </defs>
+            <image href="/skb-court-golden-hour.png" width="1536" height="1024" />
+            <g className="court-flag-motion" clipPath="url(#court-flag-outline)">
+              <image href="/skb-court-golden-hour.png" width="1536" height="1024" filter="url(#court-flag-wave)" />
+            </g>
+          </svg>
+          <figcaption>
+            <span>Lahore High Court · Architectural illustration</span>
+          </figcaption>
         </figure>
-      </div>
-    </section>
-    <section className="section">
-      <div className="wrap intro-section">
-        <div className="intro-copy"><span className="eyebrow">A measured approach</span><h2>Practical guidance for consequential matters.</h2></div>
-        <div><p>{firm.introduction}</p><p>We begin by listening to the facts, understanding your concerns, and discussing the scope of any proposed work. Our approach centres on preparation and clear communication.</p><div className="intro-aside">Every matter is different. Advice and representation are shaped by the details of your case and applicable law.</div><p><Link className="text-link" href="/about">Learn about our firm <ArrowUpRight size={15} /></Link></p></div>
-      </div>
-    </section>
-    <section className="section section-compact" style={{ background: "#fbfaf7" }}>
-      <div className="wrap">
-        <div className="section-heading section-heading-inline"><div><span className="eyebrow">Areas of service</span><h2>Legal support for the matters that affect you.</h2></div><Link className="text-link" href="/services">View all services <ArrowUpRight size={15} /></Link></div>
-        {featured.length ? <div className="service-grid">{featured.map((service, index) => <ServiceCard service={service} officePhone={settings.phone} index={index} key={service.id} />)}</div> : <p className="admin-empty">Featured services will appear here when published.</p>}
       </div>
     </section>
     <section className="section"><div className="wrap"><div className="section-heading section-heading-inline"><div><span className="eyebrow">Our counsel</span><h2>A team for the matters that matter to you.</h2></div><Link className="text-link" href="/about#our-team">Meet our team <ArrowUpRight size={15} /></Link></div><CounselTeam officePhone={settings.phone} /></div></section>

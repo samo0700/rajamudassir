@@ -1,9 +1,9 @@
 export const firm = {
   websiteName: "The Law Consulate",
   firmName: "SKB",
-  tagline: "Legal counsel by SKB",
+  tagline: "Legal practice · Lahore",
   monogram: "TLC",
-  logoUrl: "/skb-logo.png",
+  logoUrl: "/the-law-consulate-logo.svg",
   officeContactsConfirmed: false,
   address: "Adjacent to Lahore High Court",
   city: "Lahore",

@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, FileText, LoaderCircle, LogOut, Plus, RefreshCw, Save } from "lucide-react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { defaultProfile, defaultSettings } from "@/lib/defaults";
 import type { Consultation, ContactMessage, Profile, Service, SiteSettings } from "@/lib/types";
 import { firm } from "@/lib/firm";
@@ -12,7 +11,8 @@ import { isConsultationMethod } from "@/lib/consultation-methods";
 import { consultationMethods } from "@/lib/consultation-methods";
 import { isValidConsultationDate, todayInPakistan } from "@/lib/consultation-date";
 
-type Tab = "Overview" | "Consultations" | "Services" | "Counsel profile" | "Office & settings" | "Messages";
+const tabs = ["Overview", "Consultations", "Services", "Counsel profile", "Office & settings", "Messages"] as const;
+type Tab = typeof tabs[number];
 type DataState = { profile: Profile; settings: SiteSettings; services: Service[]; consultations: Consultation[]; messages: ContactMessage[] };
 const blankService = { title: "", slug: "", short_description: "", full_description: "", image_url: null as string | null, featured: false, published: false, display_order: 0, seo_title: "", seo_description: "" };
 class AdminSessionExpired extends Error {}
@@ -20,7 +20,7 @@ class AdminSessionExpired extends Error {}
 async function fetchDashboardData(): Promise<DataState> {
   const endpoints = ["profile", "settings", "services", "consultations", "messages"];
   const results = await Promise.all(endpoints.map(async (endpoint) => {
-    const response = await fetch(`/api/admin/${endpoint}`, { cache: "no-store" });
+    const response = await fetch(`/api/admin/${endpoint}`, { cache: "no-store", signal: AbortSignal.timeout(15000) });
     const body = await response.json();
     if (response.status === 401 || response.status === 403) throw new AdminSessionExpired("Your admin session has ended.");
     if (!response.ok) throw new Error(body.error || `Could not load ${endpoint}.`);
@@ -29,12 +29,12 @@ async function fetchDashboardData(): Promise<DataState> {
   return { profile: results[0] || defaultProfile, settings: results[1] || defaultSettings, services: results[2], consultations: results[3], messages: results[4] };
 }
 
-export function AdminDashboard() {
+export function AdminDashboard({ initialData, initialError, initialSection }: { initialData: DataState; initialError: string; initialSection?: string }) {
   const router = useRouter();
-  const [tab, setTab] = useState<Tab>("Overview");
-  const [data, setData] = useState<DataState>({ profile: defaultProfile, settings: defaultSettings, services: [], consultations: [], messages: [] });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [tab, setTab] = useState<Tab>(() => tabs.find((item) => item === initialSection) ?? "Overview");
+  const [data, setData] = useState(initialData);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(initialError);
   const [notice, setNotice] = useState("");
   const [serviceDraft, setServiceDraft] = useState(blankService);
   const [editingService, setEditingService] = useState("");
@@ -181,7 +181,6 @@ export function AdminDashboard() {
     catch (caught) { setError(caught instanceof Error ? caught.message : "Could not open secure document."); }
   }
 
-  async function signOut() { const supabase = createSupabaseBrowserClient(); await supabase.auth.signOut(); router.replace("/admin/login"); router.refresh(); }
 
   const pending = useMemo(() => data.consultations.filter((item) => item.status === "Pending").length, [data.consultations]);
   const confirmed = useMemo(() => data.consultations.filter((item) => item.status === "Confirmed").length, [data.consultations]);
@@ -192,11 +191,23 @@ export function AdminDashboard() {
   function setSetting<K extends keyof SiteSettings>(key: K, value: SiteSettings[K]) { setData((current) => ({ ...current, settings: { ...current.settings, [key]: value } })); }
 
   return <div className="admin-shell">
-    <header className="admin-header"><Link className="brand" href="/"><span className="brand-mark"><span>{firm.monogram}</span></span><span><strong>{firm.websiteName}</strong><small>{firm.firmName} · Admin dashboard</small></span></Link><div className="admin-header-actions"><Link href="/" target="_blank">View website <ArrowUpRight size={14} /></Link><button onClick={() => void signOut()}><LogOut size={15} /> Sign out</button></div></header>
+    <header className="admin-header">
+      <Link className="brand" href="/admin/dashboard"><span className="brand-mark"><span>{firm.monogram}</span></span><span><strong>{firm.websiteName}</strong><small>{firm.firmName} · Admin dashboard</small></span></Link>
+      <div className="admin-header-actions">
+        <a className="admin-website-button" href="/" target="_blank" rel="noopener noreferrer">View website <ArrowUpRight size={16} aria-hidden="true" /></a>
+        <form action="/api/admin/sign-out" method="post">
+          <button className="admin-signout-button" type="submit"><LogOut size={16} aria-hidden="true" /> Sign out</button>
+        </form>
+      </div>
+    </header>
     <main className="admin-main">
       <div className="admin-title-row"><div><span className="eyebrow">Practice administration</span><h1>Dashboard</h1></div><button className="small-action" onClick={() => void loadData()}><RefreshCw size={13} /> Refresh</button></div>
       {error && <div className="admin-alert error" role="alert">{error}</div>}{notice && <div className="admin-alert" role="status">{notice}</div>}
-      <nav className="admin-tabs" aria-label="Admin sections">{(["Overview", "Consultations", "Services", "Counsel profile", "Office & settings", "Messages"] as Tab[]).map((item) => <button key={item} className={tab === item ? "active" : ""} onClick={() => setTab(item)}>{item}{item === "Messages" && unread ? ` (${unread})` : ""}</button>)}</nav>
+      <nav className="admin-tabs" aria-label="Admin sections">
+        {tabs.map((item) => <Link key={item} href={item === "Overview" ? "/admin/dashboard" : `/admin/dashboard?section=${encodeURIComponent(item)}`} aria-current={tab === item ? "page" : undefined} className={tab === item ? "active" : ""}>
+          {item}{item === "Messages" && unread ? ` (${unread})` : ""}
+        </Link>)}
+      </nav>
       {loading ? <div className="admin-empty"><LoaderCircle className="spin" size={19} /> Loading dashboard…</div> : <>
         {tab === "Overview" && <>
           <div className="admin-stat-grid"><div className="admin-stat"><span>Total requests</span><strong>{data.consultations.length}</strong></div><div className="admin-stat"><span>Pending</span><strong>{pending}</strong></div><div className="admin-stat"><span>Confirmed</span><strong>{confirmed}</strong></div><div className="admin-stat"><span>Completed</span><strong>{completed}</strong></div></div>
