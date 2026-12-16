@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Phone } from "lucide-react";
 import { counselPortraitUrl, getCounselMembers } from "@/lib/counsel-members";
 
 export async function CounselTeam({ officePhone = "" }: { officePhone?: string }) {
