@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { CounselTeam } from "@/components/counsel-team";
 import { getPublicSettings } from "@/lib/data";
