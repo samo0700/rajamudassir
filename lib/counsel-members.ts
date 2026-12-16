@@ -8,13 +8,14 @@ export type CounselMember = {
   name: string;
   designation: string;
   practice_area: string;
+  qualifications?: string;
   portrait_path: string | null;
   sort_order: number;
 };
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-export const counselFields = "id,name,designation,practice_area,portrait_path,sort_order";
+export const counselFields = "id,name,designation,practice_area,portrait_path,sort_order,qualifications";
 export const portraitBucket = "public-assets";
 
 export function counselPortraitUrl(path: string) {
