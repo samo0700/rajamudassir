@@ -854,3 +854,24 @@ body:has(.admin-mode) > .help-widget { display: none; }
   }
   .skb-home-hero .hero-court-photo figcaption { justify-self: center; }
 }
+
+.counsel-profiles { align-items: start; }
+.counsel-profile-summary { display: block; cursor: pointer; list-style: none; }
+.counsel-profile-summary::-webkit-details-marker { display: none; }
+.counsel-profile-summary:focus-visible { outline: 2px solid #93713c; outline-offset: 5px; border-radius: 10px; }
+.counsel-profile-action { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #755927; font-size: 13px; font-weight: 650; }
+.counsel-profile[open] .counsel-profile-action svg { transform: rotate(180deg); }
+.counsel-profile-details { border-top: 1px solid var(--line); padding-top: 14px; }
+.counsel-profile-details dl { display: grid; gap: 5px; margin: 0 0 12px; }
+.counsel-profile-details dt { font-weight: 650; font-size: 13px; }
+.counsel-profile-details dd { margin: 0 0 8px; white-space: pre-line; overflow-wrap: anywhere; }
+.home-expertise { background: #f5efe6; }
+.home-expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+.home-expertise-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); font-family: var(--serif); font-size: 22px; }
+.home-expertise-link:hover { border-color: #93713c; }
+.home-expertise-link svg { flex: none; }
+@media (max-width: 700px) {
+  main:has(> .skb-home-hero) .counsel-profile.counsel-card:has(.counsel-portrait) { display: block; }
+  .counsel-profile-summary:has(.counsel-portrait) { display: grid; grid-template-columns: clamp(70px, 24vw, 104px) minmax(0, 1fr); gap: 12px; align-items: center; }
+  .counsel-profile-summary .counsel-portrait { grid-row: auto; aspect-ratio: 3 / 4; margin: 0; }
+}
