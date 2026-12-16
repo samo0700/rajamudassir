@@ -15,9 +15,8 @@ export default async function HomePage() {
         <div className="hero-content">
           <span className="eyebrow">{firm.websiteName} · Lahore</span>
           <h1>Clear counsel.<em>Steady advocacy.</em></h1>
-          <p className="hero-subtitle">A legal practice by {firm.firmName}.</p>
           <p className="hero-copy">Our counsel brings together civil, criminal, family, corporate, and tax / FBR practice. Speak with our office about the support your matter needs.</p>
-          <div className="hero-actions"><Link className="button button-primary" href="/consultation">Request a consultation <ArrowRight size={17} /></Link><Link className="button button-outline" href="/contact">Contact the office <ArrowUpRight size={16} /></Link></div>
+          <div className="hero-actions"><Link className="button button-primary" href="/consultation">Request a consultation <ArrowRight size={17} /></Link></div>
         </div>
         <figure className="hero-court-photo">
           <svg className="court-hero-art" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Architectural illustration of Lahore High Court with Pakistan’s flag above the entrance">
@@ -52,6 +51,6 @@ export default async function HomePage() {
         <div className="approach-list"><article className="approach-item"><span>01</span><div><h3>Listen and understand</h3><p>Share the key facts and any questions you have so the matter can be understood in context.</p></div></article><article className="approach-item"><span>02</span><div><h3>Consider the options</h3><p>Discuss relevant information, potential processes, and the documents that may be needed.</p></div></article><article className="approach-item"><span>03</span><div><h3>Agree on next steps</h3><p>Where representation is appropriate, clarify the scope of work and practical next steps.</p></div></article></div>
       </div>
     </section>
-    <section className="section section-compact"><div className="wrap office-cta"><div><span className="eyebrow"><MapPin size={13} /> SKB office · {settings.city || firm.city}</span><h2>Speak with our office about your matter.</h2><p>{settings.address || firm.address}, {settings.city || firm.city}</p></div><Link href="/contact" className="button button-primary">Office details <ArrowRight size={16} /></Link></div></section>
+    <section className="section section-compact"><div className="wrap office-cta"><div><span className="eyebrow"><MapPin size={13} /> Office · {settings.city || firm.city}</span><h2>Speak with our office about your matter.</h2><p>{settings.address || firm.address}, {settings.city || firm.city}</p></div><Link href="/contact" className="button button-primary">Office details <ArrowRight size={16} /></Link></div></section>
   </>;
 }
