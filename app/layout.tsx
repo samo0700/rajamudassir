@@ -34,7 +34,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   };
   return <html lang="en"><body>
     <a className="skip-link" href="#main-content">Skip to content</a>
-    <SiteHeader logoUrl={settings.logo_url || firm.logoUrl} />
+    <SiteHeader logoUrl={settings.logo_url || firm.logoUrl} expertise={services.map(({ title, slug }) => ({ title, slug }))} />
     <main id="main-content">{children}</main>
     <SiteFooter settings={settings} />
     <WhatsAppButton settings={settings} />
