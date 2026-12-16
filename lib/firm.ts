@@ -1,6 +1,6 @@
 export const firm = {
   websiteName: "The Law Consulate",
-  firmName: "SKB",
+  firmName: "The Law Consulate",
   tagline: "Legal practice · Lahore",
   monogram: "TLC",
   logoUrl: "/the-law-consulate-logo.svg",
@@ -8,8 +8,8 @@ export const firm = {
   address: "Adjacent to Lahore High Court",
   city: "Lahore",
   teamImage: "/team-skb.jpg",
-  description: "The Law Consulate represents SKB, a legal practice in Lahore offering counsel in civil, criminal, family, corporate, and tax / FBR matters.",
-  introduction: "The Law Consulate brings together the counsel of SKB. Our team handles civil, criminal, family, corporate, and tax / FBR matters from an office adjacent to Lahore High Court. Contact our office to discuss your circumstances and arrange a consultation with the relevant counsel."
+  description: "The Law Consulate is a legal practice in Lahore offering counsel in civil, criminal, family, corporate, and tax / FBR matters.",
+  introduction: "Our team handles civil, criminal, family, corporate, and tax / FBR matters from an office adjacent to Lahore High Court. Contact our office to discuss your circumstances and arrange a consultation with the relevant counsel."
 } as const;
 
 export type Counsel = {
@@ -36,5 +36,5 @@ export function getCounselForService(service: { slug: string; title: string }): 
 }
 
 export function firmCopy(value: string): string {
-  return value.replace(/Raja Mudassir Advocate/gi, firm.websiteName);
+  return value.replace(/Raja Mudassir Advocate|\bSKB\b/gi, firm.websiteName);
 }
