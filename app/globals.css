@@ -785,10 +785,12 @@ body:has(.admin-mode) > .help-widget { display: none; }
   .skb-home-hero .hero-court-photo {
     min-height: 0;
     aspect-ratio: 3 / 2;
-    margin-inline: 20px;
-    border-radius: 14px;
+    width: calc(100% - 40px);
+    justify-self: center;
+    margin: 0;
+    border-radius: 16px;
   }
-  .skb-home-hero .hero-court-photo figcaption { padding: 24px 12px 10px; }
+  .skb-home-hero .hero-court-photo figcaption { justify-content: center; padding: 24px 12px 10px; text-align: center; }
   main:has(> .skb-home-hero) > .section { padding-block: 36px; }
   main:has(> .skb-home-hero) .counsel-grid { margin-top: 18px; }
   main:has(> .skb-home-hero) .counsel-card { padding: 14px; }
@@ -814,3 +816,5 @@ body:has(.admin-mode) > .help-widget { display: none; }
     justify-self: start;
   }
 }
+
+.counsel-grid .counsel-card { border-radius: 20px; }
