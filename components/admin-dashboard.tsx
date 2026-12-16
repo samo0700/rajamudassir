@@ -205,7 +205,7 @@ export function AdminDashboard({ initialData, initialError, initialSection }: { 
       {error && <div className="admin-alert error" role="alert">{error}</div>}{notice && <div className="admin-alert" role="status">{notice}</div>}
       <nav className="admin-tabs" aria-label="Admin sections">
         {tabs.map((item) => <Link key={item} href={item === "Overview" ? "/admin/dashboard" : `/admin/dashboard?section=${encodeURIComponent(item)}`} aria-current={tab === item ? "page" : undefined} className={tab === item ? "active" : ""}>
-          {item}{item === "Messages" && unread ? ` (${unread})` : ""}
+          {item === "Services" ? "Expertise" : item}{item === "Messages" && unread ? ` (${unread})` : ""}
         </Link>)}
       </nav>
       {loading ? <div className="admin-empty"><LoaderCircle className="spin" size={19} /> Loading dashboard…</div> : <>
@@ -233,7 +233,7 @@ export function AdminDashboard({ initialData, initialError, initialSection }: { 
             <div className="field-full admin-actions"><button className="button button-primary" disabled={consultationBusy === "new"}>{consultationBusy === "new" ? <LoaderCircle className="spin" size={15} /> : <Save size={15} />} Book and notify client</button><button type="button" className="small-action" onClick={() => setConsultationFormOpen(false)}>Cancel</button></div>
           </form>}
           <ConsultationTable items={data.consultations} update={updateConsultation} openDocument={openDocument} retry={retryWhatsApp} stopUpdates={stopWhatsApp} busyId={consultationBusy} /></div>}
-        {tab === "Services" && <div className="admin-panel"><div className="admin-panel-heading"><h2>Services</h2><button className="button button-dark" onClick={() => { setServiceDraft(blankService); setEditingService(""); setServiceImage(null); setServiceFormOpen(!serviceFormOpen); }}><Plus size={15} /> Add service</button></div>
+        {tab === "Services" && <div className="admin-panel"><div className="admin-panel-heading"><h2>Expertise</h2><button className="button button-dark" onClick={() => { setServiceDraft(blankService); setEditingService(""); setServiceImage(null); setServiceFormOpen(!serviceFormOpen); }}><Plus size={15} /> Add practice area</button></div>
           {serviceFormOpen && <form className="admin-form" onSubmit={saveService} style={{ padding: "17px 0 23px", marginBottom: 18, borderBottom: "1px solid var(--line)" }}>
             <h3 className="field-full" style={{ margin: 0, fontFamily: "var(--serif)", fontSize: 20, fontWeight: 400 }}>{editingService ? "Edit service" : "New service"}</h3>
             <label>Service title<input required value={serviceDraft.title} onChange={(e) => setServiceDraft({ ...serviceDraft, title: e.target.value, slug: serviceDraft.slug || slugify(e.target.value) })} /></label>
