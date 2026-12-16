@@ -1,12 +1,13 @@
 {
-  "name": "raja-mudassir-advocate",
+  "name": "the-law-consulate",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:whatsapp": "node --test --test-isolation=none scripts/test-whatsapp.cjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",

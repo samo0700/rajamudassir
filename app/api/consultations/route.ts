@@ -4,6 +4,8 @@ import { allowSubmission } from "@/lib/rate-limit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { sendAdminEmail } from "@/lib/notify";
 import { sendAdminBookingNotification } from "@/lib/whatsapp";
+import { firm } from "@/lib/firm";
+import { todayInPakistan } from "@/lib/consultation-date";
 
 export const runtime = "nodejs";
 
@@ -22,12 +24,12 @@ export async function POST(request: Request) {
   const values = parsed.data;
   const preferredDate = new Date(`${values.preferred_date}T00:00:00`);
   if (Number.isNaN(preferredDate.getTime()) || !/^\d{4}-\d{2}-\d{2}$/.test(values.preferred_date)) return Response.json({ error: "Please choose a valid preferred date." }, { status: 400 });
-  if (values.preferred_date < new Date().toISOString().slice(0, 10)) return Response.json({ error: "Preferred date cannot be in the past." }, { status: 400 });
+  if (values.preferred_date < todayInPakistan()) return Response.json({ error: "Preferred date cannot be in the past." }, { status: 400 });
 
   const attachment = form.get("attachment");
   if (attachment && attachment instanceof File && attachment.size) {
     const extension = attachment.name.split(".").pop()?.toLowerCase() || "";
-    if (attachment.size > 8 * 1024 * 1024) return Response.json({ error: "The attachment must be smaller than 8 MB." }, { status: 400 });
+    if (attachment.size > 4 * 1024 * 1024) return Response.json({ error: "The attachment must be no larger than 4 MB." }, { status: 400 });
     if (!allowedFiles[attachment.type]?.includes(extension)) return Response.json({ error: "Please attach a PDF, JPG, PNG, DOC, or DOCX file." }, { status: 400 });
     const signature = new Uint8Array(await attachment.slice(0, 8).arrayBuffer());
     const validSignature = attachment.type === "application/pdf" ? String.fromCharCode(...signature.slice(0, 4)) === "%PDF"
@@ -48,7 +50,7 @@ export async function POST(request: Request) {
   }
 
   const id = randomUUID();
-  const bookingReference = `RM-${new Date().getFullYear()}-${randomUUID().slice(0, 6).toUpperCase()}`;
+  const bookingReference = `${firm.monogram}-${new Date().getFullYear()}-${randomUUID().slice(0, 6).toUpperCase()}`;
   const file = attachment instanceof File && attachment.size ? attachment : null;
   let storagePath: string | null = null;
   if (file) {
@@ -62,6 +64,8 @@ export async function POST(request: Request) {
     id,
     booking_reference: bookingReference,
     ...values,
+    whatsapp_opt_in: values.whatsapp_opt_in ?? values.preferred_contact_method === "WhatsApp",
+    whatsapp_opt_in_at: (values.whatsapp_opt_in ?? values.preferred_contact_method === "WhatsApp") ? new Date().toISOString() : null,
     status: "Pending",
     internal_notes: ""
   });
@@ -79,7 +83,7 @@ export async function POST(request: Request) {
     }
   }
 
-  const notification = `New consultation request\nReference: ${bookingReference}\nName: ${values.full_name}\nPhone: ${values.phone}\nEmail: ${values.email}\nCategory: ${values.case_category}\nPreferred date: ${values.preferred_date}\nPreferred time: ${values.preferred_time}\nPreferred contact method: ${values.preferred_contact_method}\nCase summary: ${values.message || "No case summary provided."}`;
+  const notification = `${firm.websiteName} (${firm.firmName})\n\nNew consultation request\nReference: ${bookingReference}\nName: ${values.full_name}\nPhone: ${values.phone}\nEmail: ${values.email}\nCategory: ${values.case_category}\nPreferred date: ${values.preferred_date}\nPreferred time: ${values.preferred_time}\nPreferred contact method: ${values.preferred_contact_method}\nCase summary: ${values.message || "No case summary provided."}`;
   const [, whatsappResult] = await Promise.all([
     sendAdminEmail(`Consultation request ${bookingReference}`, notification),
     sendAdminBookingNotification({ ...values, booking_reference: bookingReference })
