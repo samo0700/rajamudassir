@@ -7,7 +7,7 @@ import { getPublicSettings } from "@/lib/data";
 import { firm } from "@/lib/firm";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Our Firm & Counsel", description: "Meet the SKB counsel team at The Law Consulate, adjacent to Lahore High Court, with practice in civil, criminal, family, corporate, and tax / FBR matters." };
+export const metadata: Metadata = { title: "Our Firm & Counsel", description: "Meet the counsel team at The Law Consulate, adjacent to Lahore High Court, with practice in civil, criminal, family, corporate, and tax / FBR matters." };
 
 export default async function AboutPage() {
   const settings = await getPublicSettings();
@@ -25,7 +25,7 @@ export default async function AboutPage() {
         </figure>
       </div>
     </section>
-    <section className="section section-compact" id="our-team" style={{ background: "#fbfaf7" }}><div className="wrap"><div className="section-heading"><span className="eyebrow">Our counsel</span><h2>Meet the SKB team.</h2><p>Our counsel and their practice areas are listed below. Consultation requests are coordinated through our main office.</p></div><CounselTeam officePhone={settings.phone} /></div></section>
+    <section className="section section-compact" id="our-team" style={{ background: "#fbfaf7" }}><div className="wrap"><div className="section-heading"><span className="eyebrow">Our counsel</span><h2>Meet our counsel.</h2><p>Our counsel and their practice areas are listed below. Consultation requests are coordinated through our main office.</p></div><CounselTeam officePhone={settings.phone} /></div></section>
     <section className="section approach-section"><div className="wrap approach-grid"><div className="approach-intro"><span className="eyebrow">Our approach</span><h2>Clear information. Considered decisions.</h2><p>We focus on understanding the matter, explaining the proposed process, and preparing the agreed work with care.</p></div><div className="approach-list"><article className="approach-item"><span>01</span><div><h3>Listen carefully</h3><p>We begin with your account, documents, and concerns.</p></div></article><article className="approach-item"><span>02</span><div><h3>Explain the process</h3><p>We discuss relevant steps and practical considerations.</p></div></article><article className="approach-item"><span>03</span><div><h3>Prepare with care</h3><p>We approach each agreed matter with attention to its facts and requirements.</p></div></article></div></div></section>
     <section className="section section-compact"><div className="wrap office-cta"><div><span className="eyebrow">Our office</span><h2>Start with a conversation.</h2><p>{settings.address}, {settings.city}. Contact us to discuss arranging a consultation.</p></div><Link className="button button-primary" href="/contact">Get in touch <ArrowUpRight size={16} /></Link></div></section>
   </>;
