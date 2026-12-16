@@ -763,3 +763,54 @@ body:has(.admin-mode) > .help-widget { display: none; }
   .services-page-grid .service-card-link svg { transition: none; }
   .services-page-grid .service-card:is(:hover, :focus-within) .service-card-link svg { transform: none; }
 }
+
+/* Keep the homepage compact and readable on narrow screens. */
+@media (max-width: 700px) {
+  .skb-home-hero .hero-inner { padding-bottom: 20px; }
+  .skb-home-hero .hero-content { padding: 30px 20px 22px; }
+  .skb-home-hero h1 {
+    margin: 12px 0 10px;
+    font-size: clamp(32px, 10vw, 52px);
+    line-height: 1.04;
+  }
+  .skb-home-hero .hero-subtitle { margin-bottom: 8px; }
+  .skb-home-hero .hero-copy { font-size: 14px; line-height: 1.55; }
+  .skb-home-hero .hero-actions { gap: 8px; margin-top: 18px; }
+  .skb-home-hero .hero-actions .button {
+    width: auto;
+    min-height: 44px;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+  .skb-home-hero .hero-court-photo {
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+    margin-inline: 20px;
+    border-radius: 14px;
+  }
+  .skb-home-hero .hero-court-photo figcaption { padding: 24px 12px 10px; }
+  main:has(> .skb-home-hero) > .section { padding-block: 36px; }
+  main:has(> .skb-home-hero) .counsel-grid { margin-top: 18px; }
+  main:has(> .skb-home-hero) .counsel-card { padding: 14px; }
+  main:has(> .skb-home-hero) .counsel-card h3 { margin: 5px 0; font-size: 20px; }
+  main:has(> .skb-home-hero) .counsel-practice { margin-bottom: 8px; }
+  main:has(> .skb-home-hero) .counsel-card:has(.counsel-portrait) {
+    display: grid;
+    grid-template-columns: clamp(68px, 24vw, 110px) minmax(0, 1fr);
+    align-content: start;
+    column-gap: 12px;
+  }
+  main:has(> .skb-home-hero) .counsel-portrait {
+    grid-row: span 5;
+    align-self: start;
+    aspect-ratio: 3 / 4;
+    margin: 0;
+    border-radius: 9px;
+  }
+  main:has(> .skb-home-hero) .counsel-card .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    justify-self: start;
+  }
+}
