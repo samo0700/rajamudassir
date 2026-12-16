@@ -9,9 +9,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: { default: `${firm.websiteName} | SKB Legal Practice, Lahore`, template: `%s | ${firm.websiteName}` },
+  title: { default: `${firm.websiteName} | Legal Practice, Lahore`, template: `%s | ${firm.websiteName}` },
   description: firm.description,
-  openGraph: { type: "website", locale: "en_PK", siteName: firm.websiteName, title: `${firm.websiteName} | SKB`, description: firm.description, images: [{ url: firm.teamImage, width: 1024, height: 765, alt: "The SKB counsel team at The Law Consulate" }] },
+  openGraph: { type: "website", locale: "en_PK", siteName: firm.websiteName, title: firm.websiteName, description: firm.description, images: [{ url: firm.teamImage, width: 1024, height: 765, alt: "The Law Consulate counsel team" }] },
   robots: { index: true, follow: true },
   icons: { icon: firm.logoUrl, apple: firm.logoUrl }
 };
@@ -22,7 +22,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     "@context": "https://schema.org",
     "@type": "LegalService",
     name: firm.websiteName,
-    alternateName: firm.firmName,
     description: firm.description,
     image: firm.teamImage,
     url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
