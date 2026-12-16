@@ -2,15 +2,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { CounselTeam } from "@/components/counsel-team";
-import { getPublicSettings, getServices } from "@/lib/data";
+import { getPublicSettings } from "@/lib/data";
 import { firm } from "@/lib/firm";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [settings, services] = await Promise.all([getPublicSettings(), getServices()]);
-  const featured = services.filter((service) => service.featured);
-  const practiceAreas = (featured.length ? featured : services).slice(0, 5);
+  const settings = await getPublicSettings();
   return <>
     <section className="hero skb-home-hero">
       <div className="wrap hero-inner">
@@ -46,20 +44,7 @@ export default async function HomePage() {
         </figure>
       </div>
     </section>
-    <section className="section"><div className="wrap"><div className="section-heading section-heading-inline"><div><span className="eyebrow">Our counsel</span><h2>Meet our counsel.</h2></div><Link className="text-link" href="/about#our-team">Meet our team <ArrowUpRight size={15} /></Link></div><CounselTeam officePhone={settings.phone} /></div></section>
-    {practiceAreas.length > 0 && <section className="section home-expertise" aria-labelledby="home-expertise-title">
-      <div className="wrap">
-        <div className="section-heading section-heading-inline">
-          <h2 id="home-expertise-title">Our expertise</h2>
-          <Link className="text-link" href="/services">View all practice areas <ArrowUpRight size={15} /></Link>
-        </div>
-        <div className="home-expertise-grid">{practiceAreas.map((service) => (
-          <Link className="home-expertise-link" href={`/services/${service.slug}`} key={service.id}>
-            {service.title}<ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
-        ))}</div>
-      </div>
-    </section>}
+    <section className="section"><div className="wrap"><div className="section-heading section-heading-inline"><div><span className="eyebrow">Our counsel</span><h2>Meet our counsel.</h2></div><Link className="text-link" href="/counsel">Meet our counsel <ArrowUpRight size={15} /></Link></div><CounselTeam officePhone={settings.phone} /></div></section>
     <section className="section approach-section">
       <div className="wrap approach-grid">
         <div className="approach-intro"><span className="eyebrow">Working together</span><h2>A clear process, from the first conversation.</h2><p>Understanding the situation comes first. The next steps are discussed with care, with a focus on what is relevant to your matter.</p><Link href="/consultation" className="text-link">Request a consultation <ArrowUpRight size={15} /></Link></div>
