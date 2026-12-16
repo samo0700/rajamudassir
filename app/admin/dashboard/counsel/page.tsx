@@ -10,7 +10,8 @@ function ProfileForm({ member }: { member?: CounselMember }) {
     {member && <input name="id" type="hidden" value={member.id} />}
     <label>Name<input name="name" required maxLength={120} defaultValue={member?.name} /></label>
     <label>Title<input name="designation" required maxLength={120} defaultValue={member?.designation ?? "Counsel"} /></label>
-    <label>Practice area<input name="practice_area" required maxLength={120} defaultValue={member?.practice_area} /></label>
+    <label>Expertise<input name="practice_area" required maxLength={120} defaultValue={member?.practice_area} /></label>
+    <label className="field-full">Qualifications<textarea name="qualifications" rows={4} maxLength={2000} defaultValue={member?.qualifications} /></label>
     <label>Display order<input name="sort_order" type="number" min={0} max={9999} required defaultValue={member?.sort_order ?? 100} /></label>
     <label>Portrait (JPG, PNG or WebP, up to 4 MB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" /></label>
     {member?.portrait_path && <label className="whatsapp-consent"><input name="remove_photo" type="checkbox" value="true" /> Remove current portrait</label>}
